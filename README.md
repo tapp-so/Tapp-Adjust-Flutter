@@ -514,4 +514,4 @@ Then rebuild the app.
 
 ## License
 
-MIT © Tapp
+MIT © TAPP.SO LIMITED. See [LICENSE](LICENSE).
