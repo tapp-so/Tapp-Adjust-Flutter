@@ -1,22 +1,22 @@
 PODS:
-  - Adjust (5.8.1):
-    - Adjust/Adjust (= 5.8.1)
-  - Adjust/Adjust (5.8.1):
+  - Adjust (5.8.2):
+    - Adjust/Adjust (= 5.8.2)
+  - Adjust/Adjust (5.8.2):
     - AdjustSignature (= 5.8.0)
   - AdjustSignature (5.8.0)
   - com_tapp_so_adjust (2.0.1):
     - Flutter
-    - Tapp (= 1.1.24)
-    - Tapp-Adjust (= 1.1.27)
+    - Tapp (= 1.1.25)
+    - Tapp-Adjust (= 1.1.29)
     - Tapp-Networking (= 1.1.7)
   - Flutter (1.0.0)
   - integration_test (0.0.1):
     - Flutter
-  - Tapp (1.1.24):
+  - Tapp (1.1.25):
     - Tapp-Networking
-  - Tapp-Adjust (1.1.27):
-    - Adjust
-    - Tapp (>= 1.1.24)
+  - Tapp-Adjust (1.1.29):
+    - Adjust (= 5.8.2)
+    - Tapp (>= 1.1.25)
     - Tapp-Networking (>= 1.1.7)
   - Tapp-Networking (1.1.7)
 
@@ -26,11 +26,12 @@ DEPENDENCIES:
   - integration_test (from `.symlinks/plugins/integration_test/ios`)
 
 SPEC REPOS:
+  https://github.com/tapp-so/Specs.git:
+    - Tapp
+    - Tapp-Adjust
   trunk:
     - Adjust
     - AdjustSignature
-    - Tapp
-    - Tapp-Adjust
     - Tapp-Networking
 
 EXTERNAL SOURCES:
@@ -42,15 +43,15 @@ EXTERNAL SOURCES:
     :path: ".symlinks/plugins/integration_test/ios"
 
 SPEC CHECKSUMS:
-  Adjust: f629975dc06e5a4c2bcda27cd78ff8a29912d7bd
+  Adjust: f334eb5bdb64c1f55dafb5106f59160f1b27b016
   AdjustSignature: 0b2c808c9d58e21ff394f4edc7feea70c2ee84fc
   com_tapp_so_adjust: fca735d91262d6c759be90c6945a237481c77b98
   Flutter: e0871f40cf51350855a761d2e70bf5af5b9b5de7
   integration_test: 4a889634ef21a45d28d50d622cf412dc6d9f586e
-  Tapp: f81b6b6d4e2872231aa735ea46327064ac752089
-  Tapp-Adjust: 3ec5ab7117d397c36eb0e7e6e65e76ccdf11e371
+  Tapp: 74ef56614cf42ffdbfc33311cddc360ba323f50e
+  Tapp-Adjust: 4dddbaa68b2bf794c8c2015342160d9de6b8d170
   Tapp-Networking: 9a90df85acf7d9ec4804649896a1b2815a05cd1b
 
-PODFILE CHECKSUM: 1959d098c91d8a792531a723c4a9d7e9f6a01e38
+PODFILE CHECKSUM: d76df81d0c7b9254657bee5bb1f3de87dc4d51d9
 
 COCOAPODS: 1.16.2

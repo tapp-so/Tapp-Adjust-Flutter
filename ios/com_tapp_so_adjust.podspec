@@ -22,7 +22,7 @@ A new Flutter plugin project.
   s.swift_version = '5.0'
 
   s.dependency "Tapp", "= 1.1.25"
-  s.dependency "Tapp-Adjust", "= 1.1.28"
+  s.dependency "Tapp-Adjust", "= 1.1.29"
   s.dependency "Tapp-Networking", "= 1.1.7"
 
   # If your plugin requires a privacy manifest, for example if it uses any
