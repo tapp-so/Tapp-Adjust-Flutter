@@ -1,4 +1,4 @@
-## Unreleased
+## 2.0.2 - unreleased
 
 ### Changed
 
@@ -8,6 +8,7 @@
 
 ### Fixed
 
+- Stop logging `authToken` and `tappToken` in the `start()` debug message.
 - iOS: Adjust events tracked before the Adjust SDK is initialized are queued and sent once it is, instead of being dropped.
 - iOS: From the second launch on, Adjust is initialized from the cached app token without waiting for the network.
 - iOS: Adjust console logging is suppressed in production.
