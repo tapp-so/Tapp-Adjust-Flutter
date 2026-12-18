@@ -80,6 +80,16 @@ Set the iOS deployment target to `15.0` or later.
 platform :ios, '15.0'
 ```
 
+Add the Tapp specs source at the top of the Podfile, before the CocoaPods CDN:
+
+```ruby
+# ios/Podfile
+source 'https://github.com/tapp-so/Specs.git'   # must come first
+source 'https://cdn.cocoapods.org/'
+```
+
+CocoaPods trunk is read-only since December 2026, so `Tapp` `1.1.25` and later are published only to [tapp-so/Specs](https://github.com/tapp-so/Specs). Both lines are required, in this order: once a Podfile declares any source, CocoaPods stops adding its default one. The same applies to `Tapp-Adjust` `1.1.28` and later.
+
 Then install/update pods.
 
 ```bash
@@ -504,4 +514,4 @@ Then rebuild the app.
 
 ## License
 
-MIT © Tapp
+MIT © TAPP.SO LIMITED. See [LICENSE](LICENSE).
