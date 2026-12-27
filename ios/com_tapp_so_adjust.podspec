@@ -21,9 +21,9 @@ A new Flutter plugin project.
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.0'
 
-  s.dependency "Tapp", "= 1.1.25"
-  s.dependency "Tapp-Adjust", "= 1.1.29"
-  s.dependency "Tapp-Networking", "= 1.1.7"
+  s.dependency "Tapp", "= 1.1.26"
+  s.dependency "Tapp-Adjust", "= 1.1.30"
+  s.dependency "Tapp-Networking", "= 1.1.8"
 
   # If your plugin requires a privacy manifest, for example if it uses any
   # required reason APIs, update the PrivacyInfo.xcprivacy file to describe your
