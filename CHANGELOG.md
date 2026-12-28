@@ -1,3 +1,9 @@
+## Unreleased
+
+### Fixed
+
+- Stop logging `authToken`, `tappToken`, and raw method arguments in the Android plugin.
+
 ## 2.0.2 - 2026-12-28
 
 ### Changed
