@@ -51,13 +51,12 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     eventChannel = EventChannel(binding.binaryMessenger, EVENT_CHANNEL)
     eventChannel.setStreamHandler(object : EventChannel.StreamHandler {
       override fun onListen(args: Any?, sink: EventChannel.EventSink) {
-        Log.d(TAG, "EventChannel.onListen args=$args")
+        Log.d(TAG, "EventChannel.onListen")
         eventSink = sink
 
         // Wire native deferred link callbacks to Flutter stream
         tapp.deferredLinkDelegate = object : DeferredLinkDelegate {
           override fun didReceiveDeferredLink(resp: RequestModels.TappLinkDataResponse) {
-            Log.d(TAG, "didReceiveDeferredLink → $resp")
             sink.success(
               mapOf(
                 "type"           to "onDeferredLinkReceived",
@@ -73,7 +72,6 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
           }
 
           override fun didFailResolvingUrl(resp: RequestModels.FailResolvingUrlResponse) {
-            Log.d(TAG, "didFailResolvingUrl → $resp")
             sink.success(
               mapOf(
                 "type"  to "onDidFailResolvingURL",
@@ -90,7 +88,7 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
       }
 
       override fun onCancel(args: Any?) {
-        Log.d(TAG, "EventChannel.onCancel args=$args")
+        Log.d(TAG, "EventChannel.onCancel")
         eventSink = null
         tapp.deferredLinkDelegate = null
       }
@@ -98,18 +96,16 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "onMethodCall: ${call.method} ← ${call.arguments}")
+    Log.d(TAG, "onMethodCall: ${call.method}")
     when (call.method) {
       "initialize"          -> initialize(call, result)
       "getPlatformVersion"  -> result.success("Android ${android.os.Build.VERSION.RELEASE}")
       "shouldProcess"       -> {
         val url = call.argument<String>("deepLink")
-        Log.d(TAG, "shouldProcess(deepLink=$url)")
         result.success(tapp.shouldProcess(url))
       }
       "generateUrl"         -> generateUrl(call, result)
       "handleEvent"         -> {
-        Log.d(TAG, "handleEvent(token=${call.argument<String>("eventToken")})")
         tapp.handleEvent(call.argument<String>("eventToken")!!)
         result.success(null)
       }
@@ -119,7 +115,6 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
       "getConfig"           -> {
         Log.d(TAG, "getConfig()")
         val response = tapp.getConfig()
-        Log.d(TAG, "getConfig raw → $response")
         result.success(response.toMap())
       }
       "simulateTestEvent"   -> { tapp.simulateTestEvent(); result.success(null) }
@@ -166,7 +161,6 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   // — Helpers —
 
   private fun initialize(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "initialize() args=${call.arguments}")
     val args      = call.arguments as? Map<*, *> ?: emptyMap<Any, Any>()
     val auth      = args["authToken"]   as? String ?: ""
     val envStr    = args["environment"] as? String ?: "SANDBOX"
@@ -183,7 +177,6 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun generateUrl(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "generateUrl() args=${call.arguments}")
     val influencer = call.argument<String>("influencer")
       ?: return result.error("BAD_ARGS", "Missing influencer", null)
     val adGroup  = call.argument<String>("adGroup")
@@ -193,17 +186,15 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     scope.launch {
       try {
         val resp = tapp.url(influencer, adGroup, creative, data)
-        Log.d(TAG, "generateUrl() resp=$resp")
         withContext(Dispatchers.Main) { result.success(resp.influencer_url) }
       } catch (e: Exception) {
-        Log.e(TAG, "generateUrl() error", e)
+        Log.e(TAG, "generateUrl() error")
         withContext(Dispatchers.Main) { result.error("URL_ERROR", e.message, null) }
       }
     }
   }
 
   private fun handleTappEvent(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "handleTappEvent() args=${call.arguments}")
     val actionStr = call.argument<String>("eventAction")?.lowercase()
       ?: return result.error("BAD_ARGS", "Missing eventAction", null)
     
@@ -226,13 +217,11 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun fetchLinkData(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "fetchLinkData() args=${call.arguments}")
     val url = call.argument<String>("deepLink")
       ?: return result.error("BAD_ARGS", "Missing URL", null)
 
     scope.launch {
       val resp = tapp.fetchLinkData(url)
-      Log.d(TAG, "fetchLinkData() resp=$resp")
       val map = resp?.let {
         mapOf(
           "error"          to it.error,
@@ -252,7 +241,6 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     Log.d(TAG, "fetchOriginLinkData()")
     scope.launch {
       val resp = tapp.fetchOriginalLinkData()
-      Log.d(TAG, "fetchOriginLinkData() resp=$resp")
       val map = resp?.let {
         mapOf(
           "error"          to it.error,
@@ -269,7 +257,6 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun trackAdRevenue(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "trackAdRevenue() args=${call.arguments}")
     tapp.adjustTrackAdRevenue(
       call.argument<String>("source")!!,
       call.argument<Double>("revenue")!!,
@@ -289,11 +276,9 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun verifyAppStorePurchase(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "verifyAppStorePurchase() args=${call.arguments}")
     val txId = call.argument<String>("transactionId")!!
     val pid  = call.argument<String>("productId")!!
     tapp.adjustVerifyAppStorePurchase(txId, pid) { res ->
-      Log.d(TAG, "verifyAppStorePurchase callback → $res")
       result.success(
         mapOf(
           "verificationStatus" to res.verificationStatus,
@@ -305,12 +290,10 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun adjustVerifyAndTrackPlayStorePurchase(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "adjustVerifyAndTrackPlayStorePurchase() args=${call.arguments}")
     val token = call.argument<String>("eventToken")!!
     val event = AdjustEvent(token)
     tapp.adjustVerifyAndTrackPlayStorePurchase(event, object : OnPurchaseVerificationFinishedListener {
       override fun onVerificationFinished(res: AdjustPurchaseVerificationResult) {
-        Log.d(TAG, "adjustVerifyAndTrackPlayStorePurchase callback → $res")
         result.success(
           mapOf(
             "verificationStatus" to res.verificationStatus,
@@ -323,7 +306,6 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
   }
 
   private fun trackPlayStoreSubscription(call: MethodCall, result: MethodChannel.Result) {
-    Log.d(TAG, "trackPlayStoreSubscription() args=${call.arguments}")
     val sub = call.argument<Map<String, Any>>("subscription")
       ?: return result.error("BAD_ARGS", "Missing subscription", null)
 
@@ -367,12 +349,11 @@ class ComTappSoAdjustPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
     Log.d(TAG, "getReferrer()")
     tapp.adjustGetGooglePlayInstallReferrer(object : OnGooglePlayInstallReferrerReadListener {
       override fun onInstallReferrerRead(details: GooglePlayInstallReferrerDetails?) {
-        Log.d(TAG, "getReferrer callback → $details")
         result.success(details?.toString() ?: "")
       }
 
       override fun onFail(msg: String?) {
-        Log.e(TAG, "getReferrer error → $msg")
+        Log.e(TAG, "getReferrer error")
         result.error("INSTALL_REFERRER_ERROR", msg, null)
       }
     })
